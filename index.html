@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Préstamo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Simulador de Préstamo</h1>
+    <p>Sistema de amortización francesa · Cuota fija mensual</p>
+  </header>
+  
+  <main>
+    <section class="form-card">
+      <form id="form-simulador">
+        <div class="form-grid">
+          <div class="campo">
+            <label for="monto">Monto del préstamo (CLP)</label>
+            <input type="text" id="monto" placeholder="Ej: 5000000" autocomplete="off">
+            <span class="error" id="error-monto" role="alert" aria-live="polite"></span>
+          </div>
+          <div class="campo">
+            <label for="tasa">Tasa de interés anual (%)</label>
+            <input type="text" id="tasa" placeholder="Ej: 12" autocomplete="off">
+            <span class="error" id="error-tasa" role="alert" aria-live="polite"></span>
+          </div>
+          <div class="campo">
+            <label for="plazo">Plazo (meses)</label>
+            <input type="text" id="plazo" placeholder="Ej: 24" autocomplete="off">
+            <span class="error" id="error-plazo" role="alert" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="botones">
+          <button type="submit" id="btn-calcular">Calcular</button>
+          <button type="button" id="btn-limpiar">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="resultados" style="display: none;">
+      <div class="tarjetas">
+        <div class="tarjeta">
+          <p class="tarjeta-label">Cuota mensual</p>
+          <p class="tarjeta-valor" id="resultado-cuota">—</p>
+        </div>
+        <div class="tarjeta">
+          <p class="tarjeta-label">Total a pagar</p>
+          <p class="tarjeta-valor" id="resultado-total">—</p>
+        </div>
+        <div class="tarjeta tarjeta-acento">
+          <p class="tarjeta-label">Total intereses</p>
+          <p class="tarjeta-valor" id="resultado-intereses">—</p>
+        </div>
+      </div>
+      
+      <div class="grafico-contenedor">
+        <canvas id="grafico"></canvas>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table id="tabla-amortizacion">
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>Cuota</th>
+              <th>Interés</th>
+              <th>Capital</th>
+              <th>Saldo</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Fran · Universidad Santo Tomás · Ingeniería de Software</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
